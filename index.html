@@ -3,183 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>一封信</title>
+  <title>玻璃星辰</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #050510; overflow: hidden; }
+    canvas { display: block; }
 
-    body {
-      background: #1a1520;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Noto Serif SC', 'KaiTi', serif;
-      overflow: hidden;
-      position: relative;
-    }
-
-    /* 深色星空背景 */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(ellipse at 30% 20%, rgba(80, 50, 120, 0.4) 0%, transparent 60%),
-        radial-gradient(ellipse at 70% 80%, rgba(40, 80, 120, 0.3) 0%, transparent 60%),
-        #1a1520;
-      pointer-events: none;
-    }
-
-    /* 星星装饰 */
-    .bg-stars {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-    }
-
-    .bg-star {
-      position: absolute;
-      width: 2px;
-      height: 2px;
-      background: #fff;
-      border-radius: 50%;
-      animation: starTwinkle var(--dur) ease infinite;
-      opacity: 0;
-    }
-
-    @keyframes starTwinkle {
-      0%, 100% { opacity: 0.1; transform: scale(1); }
-      50% { opacity: 0.8; transform: scale(1.5); }
-    }
-
-    /* 信封主体 */
-    .envelope-wrap {
-      perspective: 1200px;
-      cursor: pointer;
-      position: relative;
-      z-index: 10;
-    }
-
-    .envelope {
-      position: relative;
-      width: min(320px, 85vw);
-      height: min(220px, 60vw);
-    }
-
-    /* 信封 */
-    .envelope-bg {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(160deg, #f5ede4 0%, #e8ddd2 100%);
-      border-radius: 6px;
-      box-shadow:
-        0 20px 60px rgba(0, 0, 0, 0.4),
-        inset 0 1px 2px rgba(255, 255, 255, 0.5);
-    }
-
-    /* 信封内阴影 */
-    .envelope-bg::after {
-      content: '';
-      position: absolute;
-      inset: 6px;
-      border: 1px solid rgba(160, 130, 110, 0.12);
-      border-radius: 4px;
-      pointer-events: none;
-    }
-
-    /* 信封封口 */
-    .envelope-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 50%;
-      background: linear-gradient(180deg, #e8ddd2 0%, #ddd0c0 100%);
-      clip-path: polygon(0 0, 50% 100%, 100% 0);
-      transform-origin: top center;
-      transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
-      z-index: 2;
-    }
-
-    .envelope.open .envelope-flap {
-      transform: rotateX(160deg);
-    }
-
-    /* 封贴 */
-    .envelope-seal {
-      position: absolute;
-      top: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 36px;
-      height: 36px;
-      background: linear-gradient(135deg, #8b3a5a, #a04464);
-      border-radius: 50%;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 3px 12px rgba(139, 58, 90, 0.4);
-      transition: opacity 0.6s ease 0.6s;
-      font-size: 16px;
-    }
-
-    .envelope.open .envelope-seal {
-      opacity: 0;
-    }
-
-    /* 信封内的信纸 */
-    .letter {
-      position: absolute;
-      top: 20px;
-      left: 16px;
-      width: calc(100% - 32px);
-      height: calc(100% - 40px);
-      background: #fffbf5;
-      border-radius: 3px;
-      z-index: 1;
-      transform: translateY(0);
-      transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
-      overflow: hidden;
-    }
-
-    .letter::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 20%;
-      width: 1px;
-      height: 100%;
-      background: rgba(200, 170, 140, 0.2);
-    }
-
-    .envelope.open .letter {
-      transform: translateY(-200px);
-    }
-
-    /* 提示 */
-    .open-hint {
+    #hint {
       position: fixed;
       bottom: 30px;
       left: 50%;
       transform: translateX(-50%);
-      color: rgba(220, 200, 180, 0.5);
+      color: rgba(200, 200, 255, 0.4);
       font-size: 11px;
-      letter-spacing: 5px;
+      letter-spacing: 4px;
       font-family: 'Noto Serif SC', serif;
       animation: breathe 2.5s ease infinite;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
       white-space: nowrap;
-    }
-
-    .envelope.open ~ .open-hint {
-      display: none;
     }
 
     @keyframes breathe {
@@ -187,271 +31,376 @@
       50% { opacity: 0.7; }
     }
 
-    /* 信件大页面 */
-    .letter-page {
-      display: none;
-      width: 100%;
-      min-height: 100vh;
-      padding: 40px 16px;
-      position: relative;
-      z-index: 20;
-    }
-
-    .letter-page.show {
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      animation: fadeInPage 1.2s ease;
-    }
-
-    @keyframes fadeInPage {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    /* 信纸大卡片 */
-    .letter-card {
-      width: 100%;
-      max-width: 540px;
-      background: rgba(245, 237, 228, 0.92);
-      backdrop-filter: blur(16px);
-      border-radius: 8px;
-      padding: 40px 28px;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
-      position: relative;
-    }
-
-    @media (max-width: 480px) {
-      .letter-card {
-        padding: 32px 20px;
-        border-radius: 6px;
-      }
-    }
-
-    /* 装饰线 */
-    .deco-line {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 32px;
-    }
-
-    .deco-line span {
-      font-size: 12px;
-      color: #c0a080;
-      letter-spacing: 3px;
-      white-space: nowrap;
-      font-family: 'Noto Serif SC', serif;
-    }
-
-    .deco-line::before,
-    .deco-line::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(160, 120, 80, 0.3), transparent);
-    }
-
-    /* 正文段落 */
-    .letter-body {
-      font-size: clamp(14px, 4vw, 16px);
-      line-height: 2.2;
-      color: #3a3028;
-      font-family: 'Noto Serif SC', serif;
-      font-weight: 300;
-      letter-spacing: 1px;
-    }
-
-    .letter-body p {
-      margin-bottom: 24px;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-
-    .letter-body p.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* 签名 */
-    .letter-sign {
-      margin-top: 36px;
-      text-align: right;
-      font-family: 'Noto Serif SC', serif;
-      font-size: clamp(12px, 3.5vw, 14px);
-      color: #8a7060;
-      opacity: 0;
-      transition: opacity 1.5s ease;
-      line-height: 1.8;
-    }
-
-    .letter-sign.visible {
-      opacity: 1;
-    }
-
-    /* 结尾 520 */
-    .final-520 {
+    #finalText {
       position: fixed;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      font-size: 0;
       font-family: 'Ma Shan Zheng', cursive;
-      color: #8b3a5a;
-      letter-spacing: 8px;
+      font-size: 0;
+      color: #fff;
+      letter-spacing: 10px;
       pointer-events: none;
-      z-index: 100;
+      text-align: center;
       opacity: 0;
-      text-shadow: 0 0 80px rgba(139, 58, 90, 0.4);
+      line-height: 1.8;
+      text-shadow:
+        0 0 40px rgba(180, 140, 255, 0.8),
+        0 0 80px rgba(120, 80, 200, 0.5);
     }
 
-    .final-520.show {
-      animation: finalReveal 3s ease forwards;
+    #finalText.show {
+      animation: finalReveal 4s ease forwards;
+    }
+
+    #finalText .sub {
+      display: block;
+      font-size: 0;
+      letter-spacing: 6px;
+      color: rgba(200, 200, 255, 0.6);
+      margin-top: 12px;
     }
 
     @keyframes finalReveal {
       0% { font-size: 0; opacity: 0; }
-      25% { font-size: clamp(48px, 15vw, 80px); opacity: 1; }
-      70% { font-size: clamp(48px, 15vw, 80px); opacity: 1; }
-      100% { font-size: clamp(48px, 15vw, 80px); opacity: 0; }
+      20% { font-size: clamp(40px, 12vw, 72px); opacity: 1; }
+      .sub { animation: subReveal 2s ease 1s forwards; }
+      70% { font-size: clamp(40px, 12vw, 72px); opacity: 1; }
+      100% { font-size: clamp(40px, 12vw, 72px); opacity: 0; }
     }
 
-    /* 爱心粒子 */
-    .heart-particle {
+    @keyframes subReveal {
+      0% { font-size: 0; }
+      100% { font-size: clamp(12px, 3vw, 16px); }
+    }
+
+    #clickHint {
       position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: rgba(200, 200, 255, 0.6);
+      font-size: 13px;
+      letter-spacing: 3px;
       pointer-events: none;
-      z-index: 99;
-      font-size: 0;
-      animation: floatUp 4s ease forwards;
-    }
-
-    @keyframes floatUp {
-      0% { opacity: 0; transform: translateY(0) scale(0.3) rotate(0deg); }
-      15% { opacity: 1; font-size: var(--size); transform: translateY(-15vh) scale(1) rotate(var(--rot)); }
-      100% { opacity: 0; transform: translateY(-105vh) scale(0.2) rotate(calc(var(--rot) * 2)); }
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      font-family: 'Noto Serif SC', serif;
     }
   </style>
 </head>
 <body>
+  <div id="hint">点击玻璃球 · 解锁星辰</div>
+  <div id="clickHint">再点一次</div>
+  <div id="finalText">520 快乐<div class="sub">愿你的每一天都闪闪发光</div></div>
 
-  <!-- 背景星星 -->
-  <div class="bg-stars" id="bgStars"></div>
-
-  <div class="envelope-wrap" onclick="openEnvelope()">
-    <div class="envelope">
-      <div class="letter"></div>
-      <div class="envelope-bg"></div>
-      <div class="envelope-flap"></div>
-      <div class="envelope-seal">♥</div>
-    </div>
-  </div>
-
-  <div class="open-hint">点击打开</div>
-
-  <div class="letter-page" id="letterPage">
-    <div class="letter-card">
-      <div class="deco-line">
-        <span>给你的信</span>
-      </div>
-
-      <div class="letter-body" id="letterBody">
-        <p>嘿，好久不见，或者该说——很高兴认识你。</p>
-        <p>520 这个日子，总觉得应该说点什么。<br>但我不太会说那种很正经的祝福，所以写成了信。</p>
-        <p>你是个很特别的人。<br>不是因为你做了什么了不起的事，<br>而是和你在一起的时候，连空气都轻了一点。</p>
-        <p>生活有时候挺累的，我知道。<br>但希望你记得，有人觉得遇见你是件很幸运的事，<br>哪怕只是一起走过一小段路。</p>
-        <p>所以今天，想跟你说——<br>节日快乐。<br>希望你今天吃得好、睡得香、笑得多。</p>
-        <p>不多说了，520，要开心哦。:)</p>
-      </div>
-
-      <div class="letter-sign" id="letterSign">
-        <div>—— 你的朋友</div>
-        <div style="margin-top: 4px; font-family: 'Ma Shan Zheng', cursive; font-size: 20px; color: #8b3a5a;">小星星</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="final-520" id="final520">520 快乐 ♡</div>
-
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
-    // 生成背景星星
-    (function createBgStars() {
-      const container = document.getElementById('bgStars');
-      for (let i = 0; i < 60; i++) {
-        const star = document.createElement('div');
-        star.className = 'bg-star';
-        star.style.cssText = `
-          left: ${Math.random() * 100}%;
-          top: ${Math.random() * 100}%;
-          --dur: ${1.5 + Math.random() * 3}s;
-          animation-delay: ${Math.random() * 3}s;
-        `;
-        container.appendChild(star);
-      }
-    })();
+    // === Scene Setup ===
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 2000);
+    camera.position.z = 5;
 
-    let opened = false;
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    document.body.appendChild(renderer.domElement);
 
-    function openEnvelope() {
-      if (opened) return;
-      opened = true;
-      document.querySelector('.envelope').classList.add('open');
-      setTimeout(() => {
-        document.getElementById('letterPage').classList.add('show');
-        startShow();
-        spawnHearts(12);
-      }, 1300);
+    window.addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+
+    // === Stars Background ===
+    const bgStarsGeo = new THREE.BufferGeometry();
+    const bgCount = 3000;
+    const bgPos = new Float32Array(bgCount * 3);
+    for (let i = 0; i < bgCount * 3; i++) {
+      bgPos[i] = (Math.random() - 0.5) * 800;
     }
+    bgStarsGeo.setAttribute('position', new THREE.BufferAttribute(bgPos, 3));
+    const bgStarsMat = new THREE.PointsMaterial({ color: 0x8888ff, size: 0.08, transparent: true, opacity: 0.5 });
+    const bgStars = new THREE.Points(bgStarsGeo, bgStarsMat);
+    scene.add(bgStars);
 
-    function startShow() {
-      const paragraphs = document.querySelectorAll('#letterBody p');
-      const delays = [400, 2400, 4800, 7200, 9600, 12000];
+    // === Star inside glass ===
+    const innerStarGeo = new THREE.OctahedronGeometry(0.35, 1);
+    const innerStarMat = new THREE.MeshPhongMaterial({
+      color: 0xffffff,
+      emissive: 0x6688ff,
+      emissiveIntensity: 0.8,
+      shininess: 100,
+    });
+    const innerStar = new THREE.Mesh(innerStarGeo, innerStarMat);
+    scene.add(innerStar);
 
-      paragraphs.forEach((p, i) => {
-        setTimeout(() => {
-          p.classList.add('visible');
-        }, delays[i] || i * 3000);
-      });
+    // Inner glow
+    const innerGlowGeo = new THREE.SphereGeometry(0.5, 16, 16);
+    const innerGlowMat = new THREE.MeshBasicMaterial({
+      color: 0x8888ff,
+      transparent: true,
+      opacity: 0.15,
+    });
+    const innerGlow = new THREE.Mesh(innerGlowGeo, innerGlowMat);
+    scene.add(innerGlow);
 
-      setTimeout(() => {
-        document.getElementById('letterSign').classList.add('visible');
-      }, 14000);
+    // === Glass Sphere ===
+    const glassGeo = new THREE.SphereGeometry(1.2, 64, 64);
+    const glassMat = new THREE.MeshPhongMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.15,
+      shininess: 300,
+      specular: 0x8888ff,
+      reflectivity: 1,
+      refractionRatio: 0.85,
+      side: THREE.FrontSide,
+    });
+    const glassSphere = new THREE.Mesh(glassGeo, glassMat);
+    scene.add(glassSphere);
 
-      setTimeout(showFinal, 18000);
-    }
+    // Glass rim highlight
+    const rimGeo = new THREE.SphereGeometry(1.21, 64, 64);
+    const rimMat = new THREE.MeshBasicMaterial({
+      color: 0xaabbff,
+      transparent: true,
+      opacity: 0.08,
+      wireframe: false,
+    });
+    const rim = new THREE.Mesh(rimGeo, rimMat);
+    scene.add(rim);
 
-    function showFinal() {
-      const el = document.getElementById('final520');
-      el.classList.add('show');
-      for (let i = 0; i < 40; i++) {
-        setTimeout(spawnHeart, i * 60);
-      }
-      setTimeout(() => {
-        el.style.transition = 'opacity 2s ease';
-        el.style.opacity = '0';
-      }, 3500);
-    }
+    // === Crack system ===
+    const crackGroup = new THREE.Group();
+    scene.add(crackGroup);
 
-    function spawnHearts(count) {
+    function createCrackLines(count) {
+      crackGroup.clear();
+      const mat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.7 });
       for (let i = 0; i < count; i++) {
-        setTimeout(spawnHeart, i * 250);
+        const points = [];
+        let x = (Math.random() - 0.5) * 1.0;
+        let y = (Math.random() - 0.5) * 1.0;
+        points.push(new THREE.Vector3(x, y, 1.22));
+        const segCount = 3 + Math.floor(Math.random() * 4);
+        for (let j = 0; j < segCount; j++) {
+          x += (Math.random() - 0.5) * 0.4;
+          y += (Math.random() - 0.5) * 0.4;
+          points.push(new THREE.Vector3(x, y, 1.22));
+        }
+        const geo = new THREE.BufferGeometry().setFromPoints(points);
+        crackGroup.add(new THREE.Line(geo, mat));
       }
     }
 
-    function spawnHeart() {
-      const heart = document.createElement('div');
-      heart.className = 'heart-particle';
-      heart.textContent = ['♥', '♡', '❤', '✦'][Math.floor(Math.random() * 4)];
-      heart.style.cssText = `
-        left: ${10 + Math.random() * 80}%;
-        top: ${55 + Math.random() * 35}%;
-        color: ${['#8b3a5a', '#a04464', '#c06080', '#d48090', '#f0c0d0'][Math.floor(Math.random() * 5)]};
-        --size: ${12 + Math.random() * 14}px;
-        --rot: ${(Math.random() - 0.5) * 40}deg;
-      `;
-      document.body.appendChild(heart);
-      setTimeout(() => heart.remove(), 4000);
+    // === Explosion particles ===
+    const shardParticles = [];
+    let exploding = false;
+    let explodeTime = 0;
+
+    function createShards() {
+      for (let i = 0; i < 120; i++) {
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.random() * Math.PI;
+        const r = 1.2;
+        const x = r * Math.sin(phi) * Math.cos(theta);
+        const y = r * Math.sin(phi) * Math.sin(theta);
+        const z = r * Math.cos(phi);
+        const size = 0.03 + Math.random() * 0.06;
+        const geo = new THREE.TetrahedronGeometry(size);
+        const mat = new THREE.MeshPhongMaterial({
+          color: 0xccddff,
+          transparent: true,
+          opacity: 0.8,
+          shininess: 200,
+        });
+        const shard = new THREE.Mesh(geo, mat);
+        shard.position.set(x, y, z);
+        shard.userData = {
+          vx: x * (2 + Math.random() * 4),
+          vy: y * (2 + Math.random() * 4),
+          vz: z * (2 + Math.random() * 4),
+          rx: Math.random() * 5,
+          ry: Math.random() * 5,
+          rz: Math.random() * 5,
+          life: 1,
+        };
+        scene.add(shard);
+        shardParticles.push(shard);
+      }
     }
+
+    // Explosion sparkles (small glowing points)
+    const sparkParticles = [];
+    function createSparks() {
+      for (let i = 0; i < 200; i++) {
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.random() * Math.PI;
+        const r = 1.2;
+        const geo = new THREE.SphereGeometry(0.02 + Math.random() * 0.04, 6, 6);
+        const mat = new THREE.MeshBasicMaterial({
+          color: new THREE.Color().setHSL(0.6 + Math.random() * 0.2, 0.8, 0.7 + Math.random() * 0.3),
+          transparent: true,
+          opacity: 1,
+        });
+        const spark = new THREE.Mesh(geo, mat);
+        spark.position.set(
+          r * Math.sin(phi) * Math.cos(theta),
+          r * Math.sin(phi) * Math.sin(theta),
+          r * Math.cos(phi)
+        );
+        spark.userData = {
+          vx: (Math.random() - 0.5) * 8,
+          vy: (Math.random() - 0.5) * 8,
+          vz: (Math.random() - 0.5) * 8,
+          life: 1,
+        };
+        scene.add(spark);
+        sparkParticles.push(spark);
+      }
+    }
+
+    // === Lights ===
+    const ambientLight = new THREE.AmbientLight(0x222244, 1);
+    scene.add(ambientLight);
+    const pointLight1 = new THREE.PointLight(0x6688ff, 1.5, 20);
+    pointLight1.position.set(3, 3, 3);
+    scene.add(pointLight1);
+    const pointLight2 = new THREE.PointLight(0xff66aa, 0.8, 20);
+    pointLight2.position.set(-3, -2, 2);
+    scene.add(pointLight2);
+    const pointLight3 = new THREE.PointLight(0xaabbff, 0.5, 15);
+    pointLight3.position.set(0, 0, 5);
+    scene.add(pointLight3);
+
+    // === State ===
+    let clickCount = 0;
+    let mouseX = 0, mouseY = 0;
+    let targetRotX = 0, targetRotY = 0;
+    let shakeAmt = 0;
+    let showingFinal = false;
+    let finalTimer = 0;
+    const clock = new THREE.Clock();
+
+    document.addEventListener('mousemove', e => {
+      mouseX = (e.clientX / innerWidth - 0.5) * 2;
+      mouseY = (e.clientY / innerHeight - 0.5) * 2;
+    });
+
+    document.addEventListener('click', e => {
+      if (showingFinal) return;
+
+      // Check if clicked near sphere
+      const raycaster = new THREE.Raycaster();
+      const mouse = new THREE.Vector2(
+        (e.clientX / innerWidth) * 2 - 1,
+        -(e.clientY / innerHeight) * 2 + 1
+      );
+      raycaster.setFromCamera(mouse, camera);
+      const hits = raycaster.intersectObject(glassSphere);
+
+      if (!hits.length) return;
+
+      clickCount++;
+
+      if (clickCount === 1) {
+        createCrackLines(6);
+        shakeAmt = 0.3;
+        document.getElementById('clickHint').style.opacity = '1';
+        setTimeout(() => { document.getElementById('clickHint').style.opacity = '0'; }, 2000);
+      } else if (clickCount === 2) {
+        createCrackLines(14);
+        shakeAmt = 0.6;
+        glassMat.opacity = 0.25;
+      } else if (clickCount >= 3 && !exploding) {
+        exploding = true;
+        explodeTime = 0;
+        glassSphere.visible = false;
+        rim.visible = false;
+        crackGroup.visible = false;
+        innerStar.visible = false;
+        innerGlow.visible = false;
+        createShards();
+        createSparks();
+        shakeAmt = 1.2;
+        document.getElementById('hint').style.opacity = '0';
+      }
+    });
+
+    // === Animate ===
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = clock.getDelta();
+      const time = clock.getElapsedTime();
+
+      // Scene rotation based on mouse
+      targetRotY = mouseX * 0.3;
+      targetRotX = mouseY * 0.2;
+      glassSphere.rotation.x += (targetRotX - glassSphere.rotation.x) * 0.05;
+      glassSphere.rotation.y += (targetRotY - glassSphere.rotation.y) * 0.05;
+      rim.rotation.copy(glassSphere.rotation);
+      innerStar.rotation.x += 0.01;
+      innerStar.rotation.y += 0.015;
+
+      // Inner star pulse
+      const pulse = 1 + Math.sin(time * 2) * 0.1;
+      innerStar.scale.setScalar(pulse);
+      innerGlow.scale.setScalar(pulse * 1.2);
+      innerGlowMat.opacity = 0.1 + Math.sin(time * 2) * 0.05;
+
+      // Camera shake
+      if (shakeAmt > 0) {
+        camera.position.x = (Math.random() - 0.5) * shakeAmt;
+        camera.position.y = (Math.random() - 0.5) * shakeAmt;
+        shakeAmt *= 0.92;
+      } else {
+        camera.position.x *= 0.9;
+        camera.position.y *= 0.9;
+      }
+      camera.lookAt(scene.position);
+
+      // Explosion
+      if (exploding) {
+        explodeTime += dt;
+        shardParticles.forEach(s => {
+          s.position.x += s.userData.vx * dt;
+          s.position.y += s.userData.vy * dt;
+          s.position.z += s.userData.vz * dt;
+          s.userData.vx *= 0.97;
+          s.userData.vy *= 0.97;
+          s.userData.vz *= 0.97;
+          s.rotation.x += s.userData.rx * dt;
+          s.rotation.y += s.userData.ry * dt;
+          s.rotation.z += s.userData.rz * dt;
+          s.userData.life -= dt * 0.3;
+          s.material.opacity = Math.max(0, s.userData.life);
+        });
+
+        sparkParticles.forEach(s => {
+          s.position.x += s.userData.vx * dt;
+          s.position.y += s.userData.vy * dt;
+          s.position.z += s.userData.vz * dt;
+          s.userData.life -= dt * 0.4;
+          s.material.opacity = Math.max(0, s.userData.life);
+        });
+
+        // Show final text
+        if (explodeTime > 1.5 && !showingFinal) {
+          showingFinal = true;
+          document.getElementById('finalText').classList.add('show');
+          finalTimer = 0;
+        }
+      }
+
+      // Background stars drift
+      bgStars.rotation.y += 0.0001;
+      bgStars.rotation.x += 0.00005;
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
   </script>
 </body>
 </html>
